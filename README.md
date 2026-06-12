@@ -23,3 +23,22 @@ Um utilitário Node.js para remover o fundo de imagens **100% local**, sem neces
 
 ```bash
 npm install sharp
+```
+## 🚀 Uso
+Sintaxe básica
+```bash
+node index.js minha-foto.jpg resultado.png 50
+```
+## 🎯 Como funciona
+
+- Carregamento - A imagem é carregada e convertida para o formato RGBA
+- Análise de fundo - O algoritmo calcula a cor média dos 4 cantos da imagem
+- Flood Fill - A partir das bordas, pixels com cor próxima ao fundo são marcados
+- Suavização - Bordas entre objeto e fundo recebem alpha interpolado
+- Exportação - Imagem resultante com fundo transparente é salva
+
+## Parâmetro de Tolerância
+
+- Baixo (0-20) - Remove apenas cores muito próximas à cor do fundo
+- Médio (20-40) - Bom para a maioria dos casos (padrão: 30)
+- Alto (40-100) - Remove áreas mais variadas, útil para gradientes
